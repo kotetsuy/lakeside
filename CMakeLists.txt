@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(lakeside LANGUAGES CXX OBJCXX)
+add_executable(lakeside backends/metal/main.mm)
+set_target_properties(lakeside PROPERTIES OBJCXX_STANDARD 20 OBJCXX_STANDARD_REQUIRED YES)
+target_compile_options(lakeside PRIVATE -fobjc-arc -Wall -Wextra)
+target_link_libraries(lakeside PRIVATE "-framework Metal" "-framework Foundation")
