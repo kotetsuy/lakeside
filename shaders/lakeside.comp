@@ -1,0 +1,20 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+struct Frame {
+    uint width, height;
+    float time;
+    uint seed;
+};
+
+layout(push_constant) uniform Parameters { Frame frame; };
+layout(set = 0, binding = 0, std430) writeonly buffer Output { uint pixels[]; };
+layout(local_size_x = 8, local_size_y = 8) in;
+
+// Use the same scene and camera calculations as Metal.
+#define LAKESIDE_VULKAN
+#define FRAME_PARAM Frame
+#define float2 vec2
+#define float3 vec3
+#define atan2 atan
+#include "lakeside.metal"

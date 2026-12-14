@@ -1,32 +1,12 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 
-#include <charconv>
-#include <cstdio>
-#include <cstring>
-
-struct Frame {
-    unsigned width, height;
-    float time;
-    unsigned seed;
-};
-
-bool parse(const char* text, unsigned& value) {
-    const auto end = text + std::strlen(text);
-    const auto result = std::from_chars(text, end, value);
-    return result.ec == std::errc{} && result.ptr == end;
-}
+#include "../frame.hpp"
 
 int main(int argc, const char* argv[]) {
     Frame frame{};
     unsigned fps{}, count{};
-    if (argc != 7 || !parse(argv[2], frame.width) || !parse(argv[3], frame.height) ||
-        !parse(argv[4], fps) || !parse(argv[5], count) || !parse(argv[6], frame.seed) ||
-        !frame.width || !frame.height || frame.width > 4096 || frame.height > 4096 ||
-        !fps || !count) {
-        std::fputs("usage: lakeside shader.metal width height fps frames seed\n", stderr);
-        return 1;
-    }
+    if (!parseArgs(argc, argv, frame, fps, count)) return 1;
 
     @autoreleasepool {
         id<MTLDevice> device = MTLCreateSystemDefaultDevice();
