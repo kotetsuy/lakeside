@@ -76,3 +76,7 @@ Vulkan APIの使い方に問題がないか調べるには、検証レイヤー�
 sudo apt install vulkan-validationlayers
 VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation ./scripts/preview.sh
 ```
+
+## ライセンス
+
+本プロジェクトは [Apache License 2.0](LICENSE) のもとで公開しています。
